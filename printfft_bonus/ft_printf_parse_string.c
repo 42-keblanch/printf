@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 13:43:35 by keblanch          #+#    #+#             */
-/*   Updated: 2026/11/26 21:08:25 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/28 14:47:32 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,18 @@
 #include "libft.h"
 #include <stdlib.h>
 
-static void	init(va_list *args, char **str)
+static void	init(va_list *args, char **str, t_fmtsp *fmtsp)
 {
 	char	*arg;
 
 	arg = va_arg(*args, char *);
 	if (!arg)
-		*str = ft_strdup(NULL_STR);
+	{
+		if (fmtsp->has_prec && fmtsp->prec < ft_strlen(NULL_STR))
+			*str = ft_strdup("");
+		else
+			*str = ft_strdup(NULL_STR);
+	}
 	else
 		*str = ft_strdup(arg);
 }
@@ -44,7 +49,7 @@ int	ft_printf_parse_string(t_buff *out, size_t *cursor,
 	char	*buff;
 	size_t	size;
 
-	init(args, &str);
+	init(args, &str, fmtsp);
 	if (!str)
 		return (1);
 	size = ft_strlen(str);
