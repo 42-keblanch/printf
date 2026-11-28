@@ -18,12 +18,16 @@
 size_t	ft_buff_insert(t_buff *self, size_t index,
 	const char *data, size_t size)
 {
-	if (!data)
+	if (!data || !size)
 		return (0);
 	if (self->curr_size < index)
 		return (0);
 	while (size >= self->max_size - self->curr_size)
+	{
 		ft_buff_double_size(self);
+		if (!self->data)
+			return (0);
+	}
 	ft_memmove(self->data + index + size, self->data + index,
 		self->curr_size - index);
 	ft_memcpy(self->data + index, data, size);

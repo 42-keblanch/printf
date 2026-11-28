@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 20:49:51 by keblanch          #+#    #+#             */
-/*   Updated: 2026/11/18 18:44:59 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/25 18:49:30 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,7 @@ void	ft_printf_parse_precision(t_buff *out, size_t *cursor, t_fmtsp *spec)
 	i = 0;
 	spec->fmtsp_len += 1;
 	start = 1 + spec->fmtsp_len;
+	spec->has_precision = 1;
 	while (ft_isdigit(out->data[*cursor + start + i]))
 		++i;
 	if (i == 0)
@@ -85,7 +86,6 @@ void	ft_printf_parse_precision(t_buff *out, size_t *cursor, t_fmtsp *spec)
 	tmp = ft_calloc(i + 1, sizeof(char));
 	ft_memcpy(tmp, out->data + (*cursor + start), i);
 	spec->precision = ft_atoi(tmp);
-	spec->has_precision = 1;
 	free(tmp);
 	spec->fmtsp_len += i;
 }

@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 20:24:07 by keblanch          #+#    #+#             */
-/*   Updated: 2026/11/18 18:45:17 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/24 15:11:11 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@
 # ifndef PRINTF_OUT
 #  define PRINTF_OUT 1
 # endif
+
+# define NULL_STR "(null)"
 
 # include "buffft.h"
 # include <stdarg.h>
@@ -44,22 +46,22 @@ typedef struct s_format_specifier
 }			t_fmtsp;
 
 int		ft_printf(const char *str, ...);
-void	ft_printf_parse(t_buff *out, size_t *cursor, va_list *args);
-void	ft_printf_parse_char(t_buff *out, size_t *cursor,
+int		ft_printf_parse(t_buff *out, size_t *cursor, va_list *args);
+int		ft_printf_parse_char(t_buff *out, size_t *cursor,
 			va_list *args, t_fmtsp *fmtsp);
-void	ft_printf_parse_string(t_buff *out, size_t *cursor,
+int		ft_printf_parse_string(t_buff *out, size_t *cursor,
 			va_list *args, t_fmtsp *spec);
-void	ft_printf_parse_pointer(t_buff *out, size_t *cursor,
+int		ft_printf_parse_pointer(t_buff *out, size_t *cursor,
 			va_list *args, t_fmtsp *spec);
-void	ft_printf_parse_integer(t_buff *out, size_t *cursor,
+int		ft_printf_parse_integer(t_buff *out, size_t *cursor,
 			va_list *args, t_fmtsp *spec);
-void	ft_printf_parse_unsigned(t_buff *out, size_t *cursor,
+int		ft_printf_parse_unsigned(t_buff *out, size_t *cursor,
 			va_list *args, t_fmtsp *spec);
-void	ft_printf_parse_uphex(t_buff *out, size_t *cursor,
+int		ft_printf_parse_uphex(t_buff *out, size_t *cursor,
 			va_list *args, t_fmtsp *spec);
-void	ft_printf_parse_lohex(t_buff *out, size_t *cursor,
+int		ft_printf_parse_lohex(t_buff *out, size_t *cursor,
 			va_list *args, t_fmtsp *spec);
-void	ft_printf_parse_percent(t_buff *out, size_t *cursor,
+int		ft_printf_parse_percent(t_buff *out, size_t *cursor,
 			t_fmtsp *spec);
 
 t_fmtsp	ft_printf_parse_format(t_buff *out, size_t *cursor);
