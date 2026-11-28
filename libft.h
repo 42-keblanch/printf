@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 10:30:23 by keblanch          #+#    #+#             */
-/*   Updated: 2026/11/25 21:28:12 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/27 16:15:53 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,8 @@ int		ft_toupper(int c);
 int		ft_tolower(int c);
 void	ft_strtolower(char *str);
 void	ft_strtoupper(char *str);
+void	ft_bufftolower(char *buff, size_t size);
+void	ft_bufftoupper(char *buff, size_t size);
 char	*ft_strchr(const char *s, int c);
 char	*ft_strrchr(const char *s, int c);
 int		ft_strncmp(const char *s1, const char *s2, size_t n);
