@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 20:49:51 by keblanch          #+#    #+#             */
-/*   Updated: 2026/11/26 21:08:25 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/28 14:00:10 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,22 +18,19 @@
 #define FORMAT_SPECIFIERS "cspdiuxX%"
 #define FORMAT_FLAGS "-0 +#"
 
-t_fmtsp	ft_printf_parse_format(t_buff *out, size_t *cursor)
+void	ft_printf_parse_format(t_buff *out, size_t *cursor, t_fmtsp *spec)
 {
-	t_fmtsp	spec;
-
-	spec.flags = NULL;
-	spec.width = 0;
-	spec.prec = 0;
-	spec.spec = '\0';
-	spec.len = 0;
-	spec.has_prec = 0;
-	ft_printf_parse_flags(out, cursor, &spec);
-	ft_printf_parse_width(out, cursor, &spec);
-	if (out->data[*cursor + 1 + spec.len] == '.')
-		ft_printf_parse_precision(out, cursor, &spec);
-	ft_printf_parse_spec(out, cursor, &spec);
-	return (spec);
+	spec->flags = NULL;
+	spec->width = 0;
+	spec->prec = 0;
+	spec->spec = '\0';
+	spec->len = 0;
+	spec->has_prec = 0;
+	ft_printf_parse_flags(out, cursor, spec);
+	ft_printf_parse_width(out, cursor, spec);
+	if (out->data[*cursor + 1 + spec->len] == '.')
+		ft_printf_parse_precision(out, cursor, spec);
+	ft_printf_parse_spec(out, cursor, spec);
 }
 
 void	ft_printf_parse_flags(t_buff *out, size_t *cursor, t_fmtsp *spec)

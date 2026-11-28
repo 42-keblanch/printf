@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 20:24:07 by keblanch          #+#    #+#             */
-/*   Updated: 2026/11/27 12:19:05 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/28 13:59:36 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,7 @@ int		ft_printf_parse_lohex(t_buff *out, size_t *cursor,
 int		ft_printf_parse_percent(t_buff *out, size_t *cursor,
 			t_fmtsp *spec);
 
-t_fmtsp	ft_printf_parse_format(t_buff *out, size_t *cursor);
+void	ft_printf_parse_format(t_buff *out, size_t *cursor, t_fmtsp *spec);
 void	ft_printf_parse_flags(t_buff *out, size_t *cursor, t_fmtsp *spec);
 void	ft_printf_parse_width(t_buff *out, size_t *cursor, t_fmtsp *spec);
 void	ft_printf_parse_precision(t_buff *out, size_t *cursor, t_fmtsp *spec);

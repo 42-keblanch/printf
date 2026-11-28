@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/25 01:15:03 by kblanche          #+#    #+#             */
-/*   Updated: 2026/11/26 21:08:14 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/28 14:00:12 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ int	ft_printf_parse(t_buff *out, size_t *cursor, va_list *args)
 		return (0);
 	error = 0;
 	*cursor = percent_pos - out->data;
-	fmtsp = ft_printf_parse_format(out, cursor);
+	ft_printf_parse_format(out, cursor, &fmtsp);
 	if (fmtsp.spec == PRINT_CHAR)
 		error = ft_printf_parse_char(out, cursor, args, &fmtsp);
 	else if (fmtsp.spec == PRINT_BUFF)
