@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 18:43:44 by keblanch          #+#    #+#             */
-/*   Updated: 2026/11/07 22:42:51 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/28 17:50:15 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,8 @@ char	*ft_uitoa(unsigned int n)
 		return (ft_strdup("0"));
 	i = nb_len_uint(n);
 	ret = (char *)ft_calloc(i + 1, sizeof(char));
+	if (!ret)
+		return (NULL);
 	while (n > 0)
 	{
 		--i;
