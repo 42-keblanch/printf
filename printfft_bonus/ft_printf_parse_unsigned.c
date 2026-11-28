@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 13:43:35 by keblanch          #+#    #+#             */
-/*   Updated: 2026/11/28 14:14:17 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/28 14:59:45 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,6 @@ static int	fill_buff(char **buff, size_t size, char *str, t_fmtsp *fmtsp)
 		ft_memset(*buff, '0', size);
 	else
 		ft_memset(*buff, ' ', size);
-
 	fill_buff2(buff, size, str, fmtsp);
 	return (0);
 }
