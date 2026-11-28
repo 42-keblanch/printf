@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 20:49:51 by keblanch          #+#    #+#             */
-/*   Updated: 2026/11/08 19:45:34 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/18 18:44:59 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,16 +24,15 @@ t_fmtsp	ft_printf_parse_format(t_buff *out, size_t *cursor)
 
 	spec.flags = NULL;
 	spec.width = 0;
-	spec.precision = -1;
+	spec.precision = 0;
 	spec.specifier = '\0';
 	spec.fmtsp_len = 0;
+	spec.has_precision = 0;
 	ft_printf_parse_flags(out, cursor, &spec);
 	ft_printf_parse_width(out, cursor, &spec);
-	if (out->data[*cursor + spec.fmtsp_len] == '.')
+	if (out->data[*cursor + 1 + spec.fmtsp_len] == '.')
 		ft_printf_parse_precision(out, cursor, &spec);
 	ft_printf_parse_spec(out, cursor, &spec);
-	if (*cursor < out->curr_size)
-		spec.specifier = out->data[*cursor + 1];
 	return (spec);
 }
 
@@ -55,7 +54,7 @@ void	ft_printf_parse_width(t_buff *out, size_t *cursor, t_fmtsp *spec)
 {
 	size_t	start;
 	size_t	i;
-	char *tmp;
+	char	*tmp;
 
 	i = 0;
 	start = 1 + spec->fmtsp_len;
@@ -74,7 +73,7 @@ void	ft_printf_parse_precision(t_buff *out, size_t *cursor, t_fmtsp *spec)
 {
 	size_t	start;
 	size_t	i;
-	char *tmp;
+	char	*tmp;
 
 	i = 0;
 	spec->fmtsp_len += 1;
@@ -85,6 +84,8 @@ void	ft_printf_parse_precision(t_buff *out, size_t *cursor, t_fmtsp *spec)
 		return ;
 	tmp = ft_calloc(i + 1, sizeof(char));
 	ft_memcpy(tmp, out->data + (*cursor + start), i);
+	spec->precision = ft_atoi(tmp);
+	spec->has_precision = 1;
 	free(tmp);
 	spec->fmtsp_len += i;
 }
