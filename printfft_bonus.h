@@ -74,10 +74,6 @@ int		ft_printf_parse_lohex(t_buff *out, size_t *cursor,
 int		ft_printf_parse_percent(t_buff *out, size_t *cursor,
 			t_fmtsp *spec);
 
-void	ft_printf_parse_format(t_buff *out, size_t *cursor, t_fmtsp *spec);
-void	ft_printf_parse_flags(t_buff *out, size_t *cursor, t_fmtsp *spec);
-void	ft_printf_parse_width(t_buff *out, size_t *cursor, t_fmtsp *spec);
-void	ft_printf_parse_precision(t_buff *out, size_t *cursor, t_fmtsp *spec);
-void	ft_printf_parse_spec(t_buff *out, size_t *cursor, t_fmtsp *spec);
+int		ft_printf_parse_format(t_buff *out, size_t *cursor, t_fmtsp *spec);
 
 #endif

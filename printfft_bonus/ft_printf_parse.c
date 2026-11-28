@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/25 01:15:03 by kblanche          #+#    #+#             */
-/*   Updated: 2026/11/28 14:00:12 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/28 17:40:26 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,13 @@ static int	ft_printf_parse2(t_buff *out, size_t *cursor,
 	int	error;
 
 	error = 0;
-	if (fmtsp->spec == PRINT_INTEGER)
+	if (fmtsp->spec == PRINT_CHAR)
+		error = ft_printf_parse_char(out, cursor, args, fmtsp);
+	else if (fmtsp->spec == PRINT_BUFF)
+		error = ft_printf_parse_string(out, cursor, args, fmtsp);
+	else if (fmtsp->spec == PRINT_POINTER)
+		error = ft_printf_parse_pointer(out, cursor, args, fmtsp);
+	else if (fmtsp->spec == PRINT_INTEGER)
 		error = ft_printf_parse_integer(out, cursor, args, fmtsp);
 	else if (fmtsp->spec == PRINT_DECIMAL)
 		error = ft_printf_parse_integer(out, cursor, args, fmtsp);
@@ -50,18 +56,12 @@ int	ft_printf_parse(t_buff *out, size_t *cursor, va_list *args)
 		return (0);
 	error = 0;
 	*cursor = percent_pos - out->data;
-	ft_printf_parse_format(out, cursor, &fmtsp);
-	if (fmtsp.spec == PRINT_CHAR)
-		error = ft_printf_parse_char(out, cursor, args, &fmtsp);
-	else if (fmtsp.spec == PRINT_BUFF)
-		error = ft_printf_parse_string(out, cursor, args, &fmtsp);
-	else if (fmtsp.spec == PRINT_POINTER)
-		error = ft_printf_parse_pointer(out, cursor, args, &fmtsp);
-	else
-		error = ft_printf_parse2(out, cursor, args, &fmtsp);
+	error = ft_printf_parse_format(out, cursor, &fmtsp);
+	if (error)
+		return (error);
+	error = ft_printf_parse2(out, cursor, args, &fmtsp);
 	if (fmtsp.flags)
 		free(fmtsp.flags);
-	fmtsp.flags = 0;
 	return (error);
 }
 
