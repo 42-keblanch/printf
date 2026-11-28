@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/25 01:15:31 by kblanche          #+#    #+#             */
-/*   Updated: 2026/11/27 17:09:41 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/28 14:38:08 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ static void	fill_buff2(char **buff, size_t size, t_sstr *sstr, t_fmtsp *fmtsp)
 {
 	if (fmtsp->flags && ft_strchr(fmtsp->flags, '-'))
 	{
-		if (!fmtsp->has_prec || fmtsp->prec < sstr->t_len)
+		if (!fmtsp->has_prec || fmtsp->prec < sstr->len)
 			ft_memcpy(*buff + sstr->s_len, sstr->str, sstr->len);
 		else
 		{
@@ -46,7 +46,7 @@ static void	fill_buff2(char **buff, size_t size, t_sstr *sstr, t_fmtsp *fmtsp)
 	}
 	else
 	{
-		if (fmtsp->has_prec && fmtsp->prec >= sstr->t_len)
+		if (fmtsp->has_prec && fmtsp->prec > sstr->len)
 		{
 			ft_memset(*buff + size - fmtsp->prec, '0', fmtsp->prec);
 			ft_memcpy(*buff + size - fmtsp->prec - sstr->s_len,
