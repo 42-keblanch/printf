@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/08 17:29:48 by kblanche          #+#    #+#             */
-/*   Updated: 2026/11/25 21:32:40 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/26 22:02:37 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,12 +71,15 @@ int	long_test(void)
 
 int	short_test(void)
 {
-	int a = ft_printf("[%-06u]\n", 42);
-	int b = printf("[%-6u]\n", 42);
+	// TODO: issue with precision < nb size
+	// int a = ft_printf("[%.1d]\n", 42);
+	// TODO: issue with - and signs
+	// int a = ft_printf("[%-+4d]\n", 42);
+	// TODO: issue with 0 and signs
+	// int a = ft_printf("[%0+4d]\n", 42);
+	int a = ft_printf("[%0+4d]\n", 42);
+	int b = printf("[%0+4d]\n", 42);
 	printf("ft: %d libc: %d\n", a, b);
-	// TEST(5, print(" %.s ", "-")); -----, 012
-	// TEST(8, print(" %.1s %.2s %.3s %.4s ", " - ", "", "4", ""));
-	// TEST(9, print(" %.2s %.3s %.4s %.5s %.1s ", " - ", "", "4", "", "2 "));
 	return (0);
 }
 

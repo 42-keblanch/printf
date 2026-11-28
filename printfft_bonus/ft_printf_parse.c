@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/25 01:15:03 by kblanche          #+#    #+#             */
-/*   Updated: 2026/11/24 16:42:43 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/26 21:08:14 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,17 +20,17 @@ static int	ft_printf_parse2(t_buff *out, size_t *cursor,
 	int	error;
 
 	error = 0;
-	if (fmtsp->specifier == PRINT_INTEGER)
+	if (fmtsp->spec == PRINT_INTEGER)
 		error = ft_printf_parse_integer(out, cursor, args, fmtsp);
-	else if (fmtsp->specifier == PRINT_DECIMAL)
+	else if (fmtsp->spec == PRINT_DECIMAL)
 		error = ft_printf_parse_integer(out, cursor, args, fmtsp);
-	else if (fmtsp->specifier == PRINT_UNSIGNED)
+	else if (fmtsp->spec == PRINT_UNSIGNED)
 		error = ft_printf_parse_unsigned(out, cursor, args, fmtsp);
-	else if (fmtsp->specifier == PRINT_UPHEX)
+	else if (fmtsp->spec == PRINT_UPHEX)
 		error = ft_printf_parse_uphex(out, cursor, args, fmtsp);
-	else if (fmtsp->specifier == PRINT_LOHEX)
+	else if (fmtsp->spec == PRINT_LOHEX)
 		error = ft_printf_parse_lohex(out, cursor, args, fmtsp);
-	else if (fmtsp->specifier == PRINT_PERCENT)
+	else if (fmtsp->spec == PRINT_PERCENT)
 		error = ft_printf_parse_percent(out, cursor, fmtsp);
 	else
 		++*cursor;
@@ -51,11 +51,11 @@ int	ft_printf_parse(t_buff *out, size_t *cursor, va_list *args)
 	error = 0;
 	*cursor = percent_pos - out->data;
 	fmtsp = ft_printf_parse_format(out, cursor);
-	if (fmtsp.specifier == PRINT_CHAR)
+	if (fmtsp.spec == PRINT_CHAR)
 		error = ft_printf_parse_char(out, cursor, args, &fmtsp);
-	else if (fmtsp.specifier == PRINT_BUFF)
+	else if (fmtsp.spec == PRINT_BUFF)
 		error = ft_printf_parse_string(out, cursor, args, &fmtsp);
-	else if (fmtsp.specifier == PRINT_POINTER)
+	else if (fmtsp.spec == PRINT_POINTER)
 		error = ft_printf_parse_pointer(out, cursor, args, &fmtsp);
 	else
 		error = ft_printf_parse2(out, cursor, args, &fmtsp);
@@ -70,7 +70,7 @@ int	ft_printf_parse_percent(t_buff *out, size_t *cursor,
 {
 	size_t	tmp;
 
-	ft_buff_erase(out, *cursor, fmtsp->fmtsp_len + 1);
+	ft_buff_erase(out, *cursor, fmtsp->len + 1);
 	tmp = ft_buff_insert_char(out, *cursor, '%');
 	*cursor += tmp;
 	if (tmp != 1)

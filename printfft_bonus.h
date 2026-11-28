@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 20:24:07 by keblanch          #+#    #+#             */
-/*   Updated: 2026/11/24 15:11:11 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/26 21:28:33 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,11 +39,20 @@ typedef struct s_format_specifier
 {
 	char	*flags;
 	size_t	width;
-	size_t	precision;
-	char	specifier;
-	size_t	fmtsp_len;
-	int		has_precision;
+	size_t	prec;
+	char	spec;
+	size_t	len;
+	int		has_prec;
 }			t_fmtsp;
+
+typedef struct s_signed_digit_str
+{
+	char	*str;
+	size_t	len;
+	size_t	t_len;
+	size_t	s_len;
+	char	sign;
+}			t_sstr;
 
 int		ft_printf(const char *str, ...);
 int		ft_printf_parse(t_buff *out, size_t *cursor, va_list *args);

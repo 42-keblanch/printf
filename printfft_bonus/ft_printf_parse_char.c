@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 13:43:35 by keblanch          #+#    #+#             */
-/*   Updated: 2026/11/24 16:40:56 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/26 21:08:14 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ int	ft_printf_parse_char(t_buff *out, size_t *cursor,
 		buff[0] = c;
 	else
 		buff[size - 1] = c;
-	ft_buff_erase(out, *cursor, fmtsp->fmtsp_len + 1);
+	ft_buff_erase(out, *cursor, fmtsp->len + 1);
 	tmp = ft_buff_insert(out, *cursor, buff, size);
 	free(buff);
 	*cursor += tmp;

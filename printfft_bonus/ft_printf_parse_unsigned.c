@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 13:43:35 by keblanch          #+#    #+#             */
-/*   Updated: 2026/11/25 21:35:08 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/26 21:08:25 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,25 +27,26 @@ static void	fill_buff(char **buff, size_t size, char *str, t_fmtsp *fmtsp)
 	*buff = malloc(size * sizeof(char));
 	if (!*buff)
 		return ;
-	if (fmtsp->flags && ft_strchr(fmtsp->flags, '0') &&
-		!ft_strchr(fmtsp->flags, '-') && !fmtsp->has_precision)
+	if (fmtsp->flags && ft_strchr(fmtsp->flags, '0')
+		&& !ft_strchr(fmtsp->flags, '-') && !fmtsp->has_prec)
 		ft_memset(*buff, '0', size);
 	else
 		ft_memset(*buff, ' ', size);
 	if (fmtsp->flags && ft_strchr(fmtsp->flags, '-'))
 	{
-		if (!fmtsp->has_precision || fmtsp->precision < ft_strlen(str))
+		if (!fmtsp->has_prec || fmtsp->prec < ft_strlen(str))
 			ft_memcpy(*buff, str, ft_strlen(str));
 		else
 		{
-			ft_memset(*buff, '0', fmtsp->precision);
-			ft_memcpy(*buff + fmtsp->precision - ft_strlen(str), str, ft_strlen(str));
+			ft_memset(*buff, '0', fmtsp->prec);
+			ft_memcpy(*buff + fmtsp->prec - ft_strlen(str),
+				str, ft_strlen(str));
 		}
 	}
 	else
 	{
-		if (fmtsp->has_precision)
-			ft_memset(*buff + size - fmtsp->precision, '0', fmtsp->precision);
+		if (fmtsp->has_prec)
+			ft_memset(*buff + size - fmtsp->prec, '0', fmtsp->prec);
 		ft_memcpy(*buff + size - ft_strlen(str), str, ft_strlen(str));
 	}
 }
@@ -57,8 +58,8 @@ static size_t	compute_size(char *str, t_fmtsp *fmtsp)
 	size = ft_strlen(str);
 	if (size < fmtsp->width)
 		size = fmtsp->width;
-	if (fmtsp->has_precision && size < fmtsp->precision)
-		size = fmtsp->precision;
+	if (fmtsp->has_prec && size < fmtsp->prec)
+		size = fmtsp->prec;
 	return (size);
 }
 
@@ -77,7 +78,7 @@ int	ft_printf_parse_unsigned(t_buff *out, size_t *cursor,
 	free(str);
 	if (!buff)
 		return (1);
-	ft_buff_erase(out, *cursor, fmtsp->fmtsp_len + 1);
+	ft_buff_erase(out, *cursor, fmtsp->len + 1);
 	ft_buff_insert(out, *cursor, buff, size);
 	free(buff);
 	*cursor += size;

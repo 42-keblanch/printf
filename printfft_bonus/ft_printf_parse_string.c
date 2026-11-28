@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 13:43:35 by keblanch          #+#    #+#             */
-/*   Updated: 2026/11/25 19:05:47 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/26 21:08:25 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,10 +48,10 @@ int	ft_printf_parse_string(t_buff *out, size_t *cursor,
 	if (!str)
 		return (1);
 	size = ft_strlen(str);
-	if (fmtsp->has_precision && fmtsp->precision < size)
-		str[fmtsp->precision] = '\0';
-	if (fmtsp->has_precision && fmtsp->precision < size)
-		size = fmtsp->precision;
+	if (fmtsp->has_prec && fmtsp->prec < size)
+		str[fmtsp->prec] = '\0';
+	if (fmtsp->has_prec && fmtsp->prec < size)
+		size = fmtsp->prec;
 	buff = str;
 	if (fmtsp->width > size)
 	{
@@ -61,7 +61,7 @@ int	ft_printf_parse_string(t_buff *out, size_t *cursor,
 		if (!buff)
 			return (1);
 	}
-	ft_buff_erase(out, *cursor, fmtsp->fmtsp_len + 1);
+	ft_buff_erase(out, *cursor, fmtsp->len + 1);
 	*cursor += ft_buff_insert(out, *cursor, buff, size);
 	free(buff);
 	return (0);

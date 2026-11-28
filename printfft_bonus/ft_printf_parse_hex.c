@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/25 01:15:31 by kblanche          #+#    #+#             */
-/*   Updated: 2026/11/25 18:01:24 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/26 21:08:14 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	ft_printf_parse_uphex(t_buff *out, size_t *cursor,
 	int	n;
 
 	n = va_arg(*args, int);
-	ft_buff_erase(out, *cursor, fmtsp->fmtsp_len + 1);
+	ft_buff_erase(out, *cursor, fmtsp->len + 1);
 	*cursor += ft_buff_insert_hex_up(out, *cursor, n);
 	return (0);
 }
@@ -29,7 +29,7 @@ int	ft_printf_parse_lohex(t_buff *out, size_t *cursor,
 	int	n;
 
 	n = va_arg(*args, int);
-	ft_buff_erase(out, *cursor, fmtsp->fmtsp_len + 1);
+	ft_buff_erase(out, *cursor, fmtsp->len + 1);
 	*cursor += ft_buff_insert_hex_lo(out, *cursor, n);
 	return (0);
 }
