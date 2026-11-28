@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 13:43:35 by keblanch          #+#    #+#             */
-/*   Updated: 2026/11/27 14:28:58 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/28 14:18:20 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,10 +25,10 @@ static void	init(va_list *args, t_sstr *sstr, t_fmtsp *fmtsp)
 	}
 	else
 	{
-		if (fmtsp->flags && ft_strchr(fmtsp->flags, ' '))
-			sstr->sign = ' ';
-		else if (fmtsp->flags && ft_strchr(fmtsp->flags, '+'))
+		if (fmtsp->flags && ft_strchr(fmtsp->flags, '+'))
 			sstr->sign = '+';
+		else if (fmtsp->flags && ft_strchr(fmtsp->flags, ' '))
+			sstr->sign = ' ';
 	}
 	sstr->str = ft_uitoa(sstr->nb);
 	sstr->s_len = (sstr->sign != 0);
