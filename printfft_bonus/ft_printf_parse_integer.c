@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 13:43:35 by keblanch          #+#    #+#             */
-/*   Updated: 2026/11/26 22:06:11 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/27 14:28:58 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,14 +16,12 @@
 
 static void	init(va_list *args, t_sstr *sstr, t_fmtsp *fmtsp)
 {
-	long	n;
-
-	n = va_arg(*args, int);
+	sstr->nb = va_arg(*args, int);
 	sstr->sign = 0;
-	if (n < 0)
+	if (sstr->nb < 0)
 	{
 		sstr->sign = '-';
-		n *= -1;
+		sstr->nb *= -1;
 	}
 	else
 	{
@@ -32,9 +30,11 @@ static void	init(va_list *args, t_sstr *sstr, t_fmtsp *fmtsp)
 		else if (fmtsp->flags && ft_strchr(fmtsp->flags, '+'))
 			sstr->sign = '+';
 	}
-	sstr->str = ft_uitoa(n);
+	sstr->str = ft_uitoa(sstr->nb);
 	sstr->s_len = (sstr->sign != 0);
 	sstr->len = ft_strlen(sstr->str);
+	if (!sstr->nb && fmtsp->has_prec && !fmtsp->prec)
+		sstr->len = 0;
 	sstr->t_len = sstr->len + sstr->s_len;
 }
 
@@ -43,7 +43,7 @@ static void	fill_buff2(char **buff, size_t size, t_sstr *sstr, t_fmtsp *fmtsp)
 	if (fmtsp->flags && ft_strchr(fmtsp->flags, '-'))
 	{
 		if (!fmtsp->has_prec || fmtsp->prec < sstr->t_len)
-			ft_memcpy(*buff, sstr->str, sstr->t_len);
+			ft_memcpy(*buff + sstr->s_len, sstr->str, sstr->len);
 		else
 		{
 			ft_memset(*buff + sstr->s_len, '0', fmtsp->prec);
@@ -54,7 +54,7 @@ static void	fill_buff2(char **buff, size_t size, t_sstr *sstr, t_fmtsp *fmtsp)
 	}
 	else
 	{
-		if (fmtsp->has_prec)
+		if (fmtsp->has_prec && fmtsp->prec >= sstr->t_len)
 		{
 			ft_memset(*buff + size - fmtsp->prec, '0', fmtsp->prec);
 			ft_memcpy(*buff + size - fmtsp->prec - sstr->s_len,
@@ -66,17 +66,26 @@ static void	fill_buff2(char **buff, size_t size, t_sstr *sstr, t_fmtsp *fmtsp)
 	}
 }
 
-static void	fill_buff(char **buff, size_t size, t_sstr *sstr, t_fmtsp *fmtsp)
+static int	fill_buff(char **buff, size_t size, t_sstr *sstr, t_fmtsp *fmtsp)
 {
+	if (!size)
+		return (0);
 	*buff = malloc(size * sizeof(char));
 	if (!*buff)
-		return ;
+		return (1);
 	if (fmtsp->flags && ft_strchr(fmtsp->flags, '0')
 		&& !ft_strchr(fmtsp->flags, '-') && !fmtsp->has_prec)
+	{
 		ft_memset(*buff, '0', size);
+		ft_memcpy(*buff + size - sstr->len, sstr->str, sstr->len);
+		ft_memcpy(*buff, &(sstr->sign), sstr->s_len);
+	}
 	else
+	{
 		ft_memset(*buff, ' ', size);
-	fill_buff2(buff, size, sstr, fmtsp);
+		fill_buff2(buff, size, sstr, fmtsp);
+	}
+	return (0);
 }
 
 static size_t	compute_size(t_sstr *sstr, t_fmtsp *fmtsp)
@@ -97,14 +106,16 @@ int	ft_printf_parse_integer(t_buff *out, size_t *cursor,
 	t_sstr	sstr;
 	char	*buff;
 	size_t	size;
+	int		error;
 
 	init(args, &sstr, fmtsp);
 	if (!sstr.str)
 		return (1);
 	size = compute_size(&sstr, fmtsp);
-	fill_buff(&buff, size, &sstr, fmtsp);
+	buff = NULL;
+	error = fill_buff(&buff, size, &sstr, fmtsp);
 	free(sstr.str);
-	if (!buff)
+	if (error)
 		return (1);
 	ft_buff_erase(out, *cursor, fmtsp->len + 1);
 	ft_buff_insert(out, *cursor, buff, size);

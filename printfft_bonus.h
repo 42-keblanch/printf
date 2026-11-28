@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 20:24:07 by keblanch          #+#    #+#             */
-/*   Updated: 2026/11/26 21:28:33 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/27 12:19:05 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,7 @@ typedef struct s_signed_digit_str
 	size_t	len;
 	size_t	t_len;
 	size_t	s_len;
+	long	nb;
 	char	sign;
 }			t_sstr;
 
