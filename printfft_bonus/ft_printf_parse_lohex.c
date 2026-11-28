@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/25 01:15:31 by kblanche          #+#    #+#             */
-/*   Updated: 2026/11/28 14:38:08 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/28 17:44:42 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,12 @@
 #include "libft.h"
 #include <stdlib.h>
 
-static void	init(va_list *args, t_sstr *sstr, t_fmtsp *fmtsp)
+static int	init(va_list *args, t_sstr *sstr, t_fmtsp *fmtsp)
 {
 	sstr->nb = va_arg(*args, int);
 	sstr->str = ft_itoh(sstr->nb);
+	if (!sstr->str)
+		return (1);
 	sstr->s_len = 0;
 	if (fmtsp->flags && ft_strchr(fmtsp->flags, '#') && sstr->nb)
 		sstr->s_len = 2;
@@ -28,6 +30,7 @@ static void	init(va_list *args, t_sstr *sstr, t_fmtsp *fmtsp)
 		sstr->s_len = 0;
 	}
 	sstr->t_len = sstr->len + sstr->s_len;
+	return (0);
 }
 
 static void	fill_buff2(char **buff, size_t size, t_sstr *sstr, t_fmtsp *fmtsp)
@@ -100,8 +103,8 @@ int	ft_printf_parse_lohex(t_buff *out, size_t *cursor,
 	size_t	size;
 	int		error;
 
-	init(args, &sstr, fmtsp);
-	if (!sstr.str)
+	error = init(args, &sstr, fmtsp);
+	if (error)
 		return (1);
 	size = compute_size(&sstr, fmtsp);
 	buff = NULL;

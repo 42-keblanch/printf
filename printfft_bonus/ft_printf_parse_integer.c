@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 13:43:35 by keblanch          #+#    #+#             */
-/*   Updated: 2026/11/28 14:18:20 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/28 17:43:49 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include "libft.h"
 #include <stdlib.h>
 
-static void	init(va_list *args, t_sstr *sstr, t_fmtsp *fmtsp)
+static int	init(va_list *args, t_sstr *sstr, t_fmtsp *fmtsp)
 {
 	sstr->nb = va_arg(*args, int);
 	sstr->sign = 0;
@@ -31,11 +31,14 @@ static void	init(va_list *args, t_sstr *sstr, t_fmtsp *fmtsp)
 			sstr->sign = ' ';
 	}
 	sstr->str = ft_uitoa(sstr->nb);
+	if (!sstr->str)
+		return (1);
 	sstr->s_len = (sstr->sign != 0);
 	sstr->len = ft_strlen(sstr->str);
 	if (!sstr->nb && fmtsp->has_prec && !fmtsp->prec)
 		sstr->len = 0;
 	sstr->t_len = sstr->len + sstr->s_len;
+	return (0);
 }
 
 static void	fill_buff2(char **buff, size_t size, t_sstr *sstr, t_fmtsp *fmtsp)
@@ -108,8 +111,8 @@ int	ft_printf_parse_integer(t_buff *out, size_t *cursor,
 	size_t	size;
 	int		error;
 
-	init(args, &sstr, fmtsp);
-	if (!sstr.str)
+	error = init(args, &sstr, fmtsp);
+	if (error)
 		return (1);
 	size = compute_size(&sstr, fmtsp);
 	buff = NULL;
