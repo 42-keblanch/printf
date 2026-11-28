@@ -6,7 +6,7 @@
 /*   By: keblanch <keblanch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/08 17:29:48 by kblanche          #+#    #+#             */
-/*   Updated: 2026/11/26 22:02:37 by keblanch         ###   ########.fr       */
+/*   Updated: 2026/11/27 17:10:31 by keblanch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,14 +71,10 @@ int	long_test(void)
 
 int	short_test(void)
 {
-	// TODO: issue with precision < nb size
-	// int a = ft_printf("[%.1d]\n", 42);
-	// TODO: issue with - and signs
-	// int a = ft_printf("[%-+4d]\n", 42);
-	// TODO: issue with 0 and signs
-	// int a = ft_printf("[%0+4d]\n", 42);
-	int a = ft_printf("[%0+4d]\n", 42);
-	int b = printf("[%0+4d]\n", 42);
+	#define DAT 0
+	#define STR "[%#X]\n"
+	int a = ft_printf(STR, DAT);
+	int b = printf(STR, DAT);
 	printf("ft: %d libc: %d\n", a, b);
 	return (0);
 }

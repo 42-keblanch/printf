@@ -77,7 +77,8 @@ PRINTF_BONUS_SRCS = printfft_bonus/ft_printf.c \
 					printfft_bonus/ft_printf_parse_integer.c \
 					printfft_bonus/ft_printf_parse_pointer.c \
 					printfft_bonus/ft_printf_parse_unsigned.c \
-					printfft_bonus/ft_printf_parse_hex.c \
+					printfft_bonus/ft_printf_parse_uphex.c \
+					printfft_bonus/ft_printf_parse_lohex.c \
 					printfft_bonus/ft_printf_parse_string.c \
 					printfft_bonus/ft_printf_parse_format.c
 OBJS = $(SRCS:.c=.o)
